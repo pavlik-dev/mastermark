@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@100..900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+    <link href="css/style.css" rel="stylesheet" />
+    <script type="importmap">
+        {
+            "imports": {
+                "@material/web/": "https://esm.run/@material/web/"
+            }
+        }
+    </script>
+    <script type="module">
+        import '@material/web/all.js';
+        import { styles as typescaleStyles } from '@material/web/typography/md-typescale-styles.js';
+
+        document.adoptedStyleSheets.push(typescaleStyles.styleSheet);
+    </script>
+    <script src="js/const.js"></script>
+</head>
+
+<body>
+    <p id="font-load">i need this to load the font</p>
+    <script src="js/config.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/node-vibrant/dist/vibrant.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/exifreader/dist/exif-reader.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/dayjs/dayjs.min.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@material/material-color-utilities/index.min.js"></script>
+    <input type="file" id="imageLoader" accept="image/*" style="display: none;" />
+
+    <div id="controls">
+        <p>
+            Export:
+            <md-icon-button onclick="exportImage(false)">
+                <md-icon style="color: var(--md-sys-color-primary)">full_hd</md-icon>
+            </md-icon-button>
+            <md-icon-button onclick="exportImage(true)">
+                <md-icon style="color: var(--md-sys-color-primary)">high_res</md-icon>
+            </md-icon-button>
+        </p>
+        <p>
+            Click on the image to change it
+        </p>
+        <form onsubmit="imageLoad();return false;">
+            <md-checkbox id="usePalette" name="usePalette" checked
+                onchange="config.usePalette = this.checked; imageLoad();"></md-checkbox>
+            <label for="usePalette">Use image palette for styling</label><br><br>
+            <md-checkbox id="blackBg" name="blackBg"
+                onchange="config.blackBg = this.checked; imageLoad();"></md-checkbox>
+            <label for="blackBg">Use black background (only if not using palette)</label><br><br>
+            <md-checkbox id="showLogo" name="showLogo" checked
+                onchange="config.showLogo = this.checked; imageLoad();"></md-checkbox>
+            <label for="showLogo">Show camera brand logo</label><br><br>
+            <md-checkbox id="showMaker" name="showMaker"
+                onchange="config.showMaker = this.checked; imageLoad();"></md-checkbox>
+            <label for="showMaker">Show camera maker (brand) in text</label><br><br>
+            <md-outlined-text-field label="Date/Time format" id="dateTimeFormat" name="dateTimeFormat"
+                value="YYYY-MM-DD HH:mm"
+                oninput="config.dateTimeFormat = this.value; imageLoad();"
+                style="--md-sys-color-on-surface: #00aa00; --md-sys-color-primary: #00aa00; --md-outlined-text-field-outline-color: #00aa00; --md-outlined-text-field-hover-outline-color: #00aa00; --md-outlined-text-field-focus-outline-color: #00aa00;"></md-outlined-text-field>
+        </form>
+    </div>
+
+    <canvas id="imageCanvas" onclick="document.getElementById('imageLoader').click()"></canvas>
+    <div id="loadingSpinner"></div>
+
+    <script src="js/logic.js"></script>
+</body>
+
+</html>

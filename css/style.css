@@ -1,0 +1,114 @@
+:root {
+    --md-sys-color-primary: #00aa00;
+    --md-sys-color-accent: #00ff00;
+    --md-sys-color-on-primary: #000000;
+    --md-sys-color-primary-container: #002a00;
+    user-select: none;
+    /* Add other roles as needed */
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --md-sys-color-primary: #00cc00;
+        --md-sys-color-accent: #00ff00;
+        --md-sys-color-on-primary: #000000;
+        --md-sys-color-primary-container: #002a00;
+        /* Add other roles as needed */
+    }
+}
+
+html,
+body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: #000a00;
+    color: white;
+}
+
+body {
+    font-family: "Google Sans", "Roboto", sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow-x: hidden;
+    flex-wrap: nowrap;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+#content {
+    position: fixed;
+    width: fit-content;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+}
+
+#content * {
+    width: fit-content;
+}
+
+#imageCanvas {
+    display: block;
+    border-radius: 16px;
+    flex-shrink: 1;
+    max-width: calc(100vw - 340px);
+    max-height: calc(95vh - 40px);
+    position: static;
+    top: auto;
+    left: auto;
+    transform: none;
+    margin: 0 auto;
+    width: auto;
+    height: auto;
+    transition: outline 0.15s ease-in-out, border-color 0.15s ease-in-out;
+    cursor: pointer;
+}
+
+#imageCanvas.dragover {
+    outline: 3px dashed #6f6;
+    outline-offset: -6px;
+    border-color: #6f6;
+}
+
+#loadingSpinner {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 60px;
+    height: 60px;
+    border: 4px solid rgba(0, 255, 0, 0.2);
+    border-top: 4px solid #00ff00;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    display: none;
+    z-index: 1000;
+}
+
+#loadingSpinner.active {
+    display: block;
+}
+
+@keyframes spin {
+    0% {
+        transform: translate(-50%, -50%) rotate(0deg);
+    }
+
+    100% {
+        transform: translate(-50%, -50%) rotate(360deg);
+    }
+}
+
+#controls {
+    width: 300px;
+    padding: 20px;
+    overflow-y: auto;
+}
+
+#font-load {
+    display: none;
+    font-family: "Lexend";
+}
